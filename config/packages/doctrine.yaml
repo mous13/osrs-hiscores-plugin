@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            osrs_hiscores:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/vendor/citadel/osrs-hiscores-plugin/src/Entity'
+                prefix: Citadel\OsrsHiscoresPlugin\Entity
+                alias: OsrsHiscoresEntity

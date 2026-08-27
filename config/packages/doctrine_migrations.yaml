@@ -1,0 +1,3 @@
+doctrine_migrations:
+    migrations_paths:
+        'CitadelOsrsHiscoresPluginMigrations': '%kernel.project_dir%/vendor/citadel/osrs-hiscores-plugin/migrations'

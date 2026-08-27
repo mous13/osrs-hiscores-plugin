@@ -1,0 +1,12 @@
+vendor/
+!tests/vendor/
+
+composer.lock
+docs/
+
+.phpcs-cache
+coverage/
+.phpunit.*
+var
+tests/var
+tests/config/reference.php

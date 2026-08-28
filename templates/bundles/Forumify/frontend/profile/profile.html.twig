@@ -1,0 +1,5 @@
+{% extends '!@Forumify/frontend/profile/profile.html.twig' %}
+{% block profile_activity %}
+    {{ parent() }}
+    {{ component('Osrs\\HiscoresPanel', { user: user }) }}
+{% endblock %}

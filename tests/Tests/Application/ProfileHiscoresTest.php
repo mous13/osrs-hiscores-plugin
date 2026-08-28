@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PluginTests\Tests\Application;
+
+use PluginTests\Fixture\HiscoresFixture;
+use PluginTests\Tests\Factories\Osrs\OsrsAccountFactory;
+
+class ProfileHiscoresTest extends OsrsWebTestCase
+{
+    public function testProfileShowsHiscoresPanel(): void
+    {
+        OsrsAccountFactory::createOne([
+            'user' => $this->user,
+            'username' => 'Lynx Titan',
+            'hiscores' => HiscoresFixture::create('Lynx Titan', ['Attack' => 99]),
+        ]);
+
+        $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Lynx Titan');
+        self::assertSelectorTextContains('body', 'Attack');
+        self::assertSelectorTextContains('body', 'Zulrah');
+    }
+
+    public function testProfileWithoutAccountsShowsNoPanel(): void
+    {
+        $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('.osrs-hiscores-panel');
+    }
+}

@@ -1,0 +1,62 @@
+{% if accounts is not empty %}
+    <div class="col-xs-12 osrs-hiscores-panel">
+        <div class="card">
+            <div class="card-title">{{ 'osrs.panel.title'|trans }}</div>
+            <div class="card-body">
+                {% embed '@Forumify/components/tabs.html.twig' %}
+                    {% block tabs %}
+                        {% for account in accounts %}
+                            <button class="btn-link" data-tab-id="osrs-account-{{ account.id }}">
+                                {{ account.username }}
+                            </button>
+                        {% endfor %}
+                    {% endblock %}
+                    {% block tabpanels %}
+                        {% for account in accounts %}
+                            <div id="osrs-account-{{ account.id }}">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="tag">{{ account.gameMode.translationKey|trans }}</span>
+                                    {% if account.main %}
+                                        <span class="tag">{{ 'osrs.accounts.main'|trans }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if account.hiscores is null %}
+                                    <p class="text-secondary">{{ 'osrs.panel.never_fetched'|trans }}</p>
+                                {% else %}
+                                    <div class="flex gap-4 mb-4">
+                                        <p><span class="text-bold">{{ account.totalLevel }}</span> {{ 'osrs.panel.total_level'|trans }}</p>
+                                        <p><span class="text-bold">{{ account.combatLevel }}</span> {{ 'osrs.panel.combat_level'|trans }}</p>
+                                        {% if account.overallRank is not null %}
+                                            <p><span class="text-bold">{{ account.overallRank|number_format }}</span> {{ 'osrs.panel.overall_rank'|trans }}</p>
+                                        {% endif %}
+                                    </div>
+                                    <div class="grid-xs-2 grid-md-4 gap-2 mb-4">
+                                        {% for skill in account.skills|filter(s => s.id != 0) %}
+                                            <div class="border p-2 flex justify-between items-center" title="{{ skill.xp|number_format }} xp">
+                                                <span class="text-small">{{ skill.name }}</span>
+                                                <span class="text-bold">{{ skill.level }}</span>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% if account.rankedActivities is not empty %}
+                                        <details>
+                                            <summary class="text-bold mb-2">{{ 'osrs.panel.activities'|trans }}</summary>
+                                            <div class="grid-xs-1 grid-md-2 gap-2">
+                                                {% for activity in account.rankedActivities %}
+                                                    <div class="border p-2 flex justify-between items-center">
+                                                        <span class="text-small">{{ activity.name }}</span>
+                                                        <span class="text-bold">{{ activity.score|number_format }}</span>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </details>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        </div>
+    </div>
+{% endif %}

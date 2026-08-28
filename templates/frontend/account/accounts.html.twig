@@ -25,7 +25,9 @@
                                 <li class="p-4 flex items-center justify-between gap-2{% if not loop.last %} border-b{% endif %}">
                                     <div>
                                         <span class="text-bold">{{ account.username }}</span>
-                                        <span class="tag ml-2">{{ account.gameMode.translationKey|trans }}</span>
+                                        {% if account.gameMode.value != 'main' %}
+                                            <span class="tag ml-2">{{ account.gameMode.translationKey|trans }}</span>
+                                        {% endif %}
                                         {% if account.main %}
                                             <span class="tag ml-2">{{ 'osrs.accounts.main'|trans }}</span>
                                         {% endif %}

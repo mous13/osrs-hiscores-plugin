@@ -25,12 +25,16 @@
                     {% block tabpanels %}
                         {% for account in accounts %}
                             <div id="osrs-account-{{ account.id }}">
-                                <div class="flex items-center gap-2 mb-4">
-                                    <span class="tag">{{ account.gameMode.translationKey|trans }}</span>
-                                    {% if account.main %}
-                                        <span class="tag">{{ 'osrs.accounts.main'|trans }}</span>
-                                    {% endif %}
-                                </div>
+                                {% if account.main or account.gameMode.value != 'main' %}
+                                    <div class="flex items-center gap-2 mb-4">
+                                        {% if account.gameMode.value != 'main' %}
+                                            <span class="tag">{{ account.gameMode.translationKey|trans }}</span>
+                                        {% endif %}
+                                        {% if account.main %}
+                                            <span class="tag">{{ 'osrs.accounts.main'|trans }}</span>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
                                 {% if account.hiscores is null %}
                                     <p class="text-secondary">{{ 'osrs.panel.never_fetched'|trans }}</p>
                                 {% else %}

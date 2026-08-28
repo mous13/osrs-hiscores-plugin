@@ -13,6 +13,8 @@ use PluginTests\Fixture\HiscoresFixture;
 
 class FakeHiscoresClient extends HiscoresClient
 {
+    public static array $xpOverrides = [];
+
     public function __construct()
     {
     }
@@ -26,6 +28,6 @@ class FakeHiscoresClient extends HiscoresClient
         if ($normalized === 'downtime') {
             throw new HiscoresUnavailableException();
         }
-        return HiscoresFixture::create($rsn);
+        return HiscoresFixture::create($rsn, [], self::$xpOverrides[$normalized] ?? []);
     }
 }

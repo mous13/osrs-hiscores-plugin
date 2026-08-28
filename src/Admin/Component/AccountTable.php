@@ -55,6 +55,13 @@ class AccountTable extends AbstractDoctrineTable
                 'searchable' => false,
                 'sortable' => false,
             ])
+            ->addColumn('verified', [
+                'field' => 'verified',
+                'label' => 'osrs.admin.table.verified',
+                'renderer' => static fn (bool $verified) => $verified ? '<i class="ph ph-seal-check"></i>' : '',
+                'searchable' => false,
+                'sortable' => true,
+            ])
             ->addColumn('fetchedAt', [
                 'field' => 'fetchedAt',
                 'label' => 'osrs.admin.table.fetched_at',
@@ -71,11 +78,17 @@ class AccountTable extends AbstractDoctrineTable
             ]);
     }
 
-    private function renderActionColumn(int $id): string
+    private function renderActionColumn(int $id, OsrsAccount $account): string
     {
         if (!$this->security->isGranted('osrs-hiscores.admin.accounts.manage')) {
             return '';
         }
-        return $this->renderAction('osrs_admin_account_delete', ['identifier' => $id], 'x');
+
+        $actions = '';
+        if (!$account->isVerified()) {
+            $actions .= $this->renderAction('osrs_admin_account_verify', ['id' => $id], 'seal-check');
+        }
+
+        return $actions . $this->renderAction('osrs_admin_account_delete', ['identifier' => $id], 'x');
     }
 }

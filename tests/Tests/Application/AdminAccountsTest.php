@@ -32,6 +32,18 @@ class AdminAccountsTest extends OsrsWebTestCase
         );
     }
 
+    public function testAdminCanVerifyAccount(): void
+    {
+        $account = OsrsAccountFactory::createOne(['username' => 'NeedsCheck', 'verified' => false]);
+
+        $this->client->request('GET', '/admin/osrs/accounts/' . $account->getId() . '/verify');
+
+        self::assertResponseIsSuccessful();
+        $verified = self::getContainer()->get(OsrsAccountRepository::class)->findByNormalizedUsername('needscheck');
+        self::assertTrue($verified->isVerified());
+        self::assertNull($verified->getChallengeSkill());
+    }
+
     public function testForbiddenForRegularUser(): void
     {
         self::ensureKernelShutdown();

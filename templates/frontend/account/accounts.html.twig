@@ -31,6 +31,9 @@
                                         {% if account.main %}
                                             <span class="tag ml-2">{{ 'osrs.accounts.main'|trans }}</span>
                                         {% endif %}
+                                        {% if not account.verified %}
+                                            <span class="tag ml-2">{{ 'osrs.accounts.unverified'|trans }}</span>
+                                        {% endif %}
                                         <p class="text-small text-secondary">
                                             {% if account.fetchedAt is not null %}
                                                 {{ 'osrs.accounts.fetched_at'|trans({ date: account.fetchedAt|date('d M Y H:i') }) }}
@@ -38,8 +41,33 @@
                                                 {{ 'osrs.panel.never_fetched'|trans }}
                                             {% endif %}
                                         </p>
+                                        {% if not account.verified %}
+                                            {% if account.hasActiveChallenge %}
+                                                <p class="text-small mt-2">
+                                                    {{ 'osrs.accounts.challenge.instructions'|trans({ skill: account.challengeSkill }) }}
+                                                    <span class="text-secondary">
+                                                        {{ 'osrs.accounts.challenge.expires'|trans({ date: account.challengeExpiresAt|date('d M Y H:i') }) }}
+                                                    </span>
+                                                </p>
+                                            {% else %}
+                                                <p class="text-small text-secondary mt-2">{{ 'osrs.accounts.challenge.expired'|trans }}</p>
+                                            {% endif %}
+                                        {% endif %}
                                     </div>
                                     <div class="flex gap-2">
+                                        {% if not account.verified %}
+                                            {% if account.hasActiveChallenge %}
+                                                <form method="post" action="{{ path('osrs_accounts_verify', { id: account.id }) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-verify-' ~ account.id) }}">
+                                                    <button type="submit" class="btn-primary btn-small">{{ 'osrs.accounts.challenge.verify'|trans }}</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="post" action="{{ path('osrs_accounts_challenge', { id: account.id }) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-challenge-' ~ account.id) }}">
+                                                    <button type="submit" class="btn-outlined btn-small">{{ 'osrs.accounts.challenge.new'|trans }}</button>
+                                                </form>
+                                            {% endif %}
+                                        {% endif %}
                                         {% if not account.main %}
                                             <form method="post" action="{{ path('osrs_accounts_main', { id: account.id }) }}">
                                                 <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-main-' ~ account.id) }}">

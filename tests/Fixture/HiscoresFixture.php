@@ -13,7 +13,7 @@ class HiscoresFixture
         'Hunter', 'Construction', 'Sailing',
     ];
 
-    public static function create(string $name, array $levelOverrides = []): array
+    public static function create(string $name, array $levelOverrides = [], array $xpOverrides = []): array
     {
         $skills = [];
         $total = 0;
@@ -22,7 +22,8 @@ class HiscoresFixture
             if ($id > 0) {
                 $total += $level;
             }
-            $skills[] = ['id' => $id, 'name' => $skillName, 'rank' => 1000 + $id, 'level' => $level, 'xp' => 101333];
+            $xp = $xpOverrides[$skillName] ?? 101333;
+            $skills[] = ['id' => $id, 'name' => $skillName, 'rank' => 1000 + $id, 'level' => $level, 'xp' => $xp];
         }
         $skills[0]['level'] = $total;
 

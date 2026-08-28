@@ -21,14 +21,19 @@ class OsrsAccountService
     public function __construct(
         private readonly OsrsAccountRepository $accountRepository,
         private readonly HiscoresClient $hiscoresClient,
+        private readonly AccountVerificationService $verificationService,
     ) {
     }
 
     public function link(User $user, string $rsn, GameMode $gameMode): OsrsAccount
     {
         $rsn = trim($rsn);
-        if ($this->accountRepository->findByNormalizedUsername(RsnNormalizer::normalize($rsn)) !== null) {
-            throw new AccountAlreadyLinkedException($rsn);
+        $existing = $this->accountRepository->findByNormalizedUsername(RsnNormalizer::normalize($rsn));
+        if ($existing !== null) {
+            if ($existing->isVerified() || !$existing->hasExpiredChallenge()) {
+                throw new AccountAlreadyLinkedException($rsn);
+            }
+            $this->unlink($existing);
         }
 
         $hiscores = $this->hiscoresClient->fetch(RsnNormalizer::normalize($rsn), $gameMode);
@@ -46,6 +51,8 @@ class OsrsAccountService
         } catch (UniqueConstraintViolationException) {
             throw new AccountAlreadyLinkedException($rsn);
         }
+
+        $this->verificationService->issueChallenge($account);
 
         return $account;
     }

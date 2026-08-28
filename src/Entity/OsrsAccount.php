@@ -42,6 +42,18 @@ class OsrsAccount
     #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $fetchedAt = null;
 
+    #[ORM\Column]
+    private bool $verified = false;
+
+    #[ORM\Column(length: 32, nullable: true)]
+    private ?string $challengeSkill = null;
+
+    #[ORM\Column(nullable: true, options: ['unsigned' => true])]
+    private ?int $challengeXp = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?DateTimeImmutable $challengeExpiresAt = null;
+
     public function getUser(): User
     {
         return $this->user;
@@ -106,6 +118,60 @@ class OsrsAccount
     public function setFetchedAt(?DateTimeImmutable $fetchedAt): void
     {
         $this->fetchedAt = $fetchedAt;
+    }
+
+    public function isVerified(): bool
+    {
+        return $this->verified;
+    }
+
+    public function setVerified(bool $verified): void
+    {
+        $this->verified = $verified;
+    }
+
+    public function getChallengeSkill(): ?string
+    {
+        return $this->challengeSkill;
+    }
+
+    public function setChallengeSkill(?string $challengeSkill): void
+    {
+        $this->challengeSkill = $challengeSkill;
+    }
+
+    public function getChallengeXp(): ?int
+    {
+        return $this->challengeXp;
+    }
+
+    public function setChallengeXp(?int $challengeXp): void
+    {
+        $this->challengeXp = $challengeXp;
+    }
+
+    public function getChallengeExpiresAt(): ?DateTimeImmutable
+    {
+        return $this->challengeExpiresAt;
+    }
+
+    public function setChallengeExpiresAt(?DateTimeImmutable $challengeExpiresAt): void
+    {
+        $this->challengeExpiresAt = $challengeExpiresAt;
+    }
+
+    public function hasActiveChallenge(): bool
+    {
+        return $this->challengeSkill !== null
+            && $this->challengeExpiresAt !== null
+            && $this->challengeExpiresAt > new DateTimeImmutable();
+    }
+
+    public function hasExpiredChallenge(): bool
+    {
+        return $this->challengeSkill !== null
+            && $this->challengeExpiresAt !== null
+            && $this->challengeExpiresAt <= new DateTimeImmutable();
     }
 
     public function getSkills(): array

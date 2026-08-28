@@ -6,6 +6,7 @@ namespace PluginTests\Tests\Application;
 
 use PluginTests\Fixture\HiscoresFixture;
 use PluginTests\Tests\Factories\Osrs\OsrsAccountFactory;
+use Tests\Tests\Factories\Core\UserFactory;
 
 class ProfileHiscoresTest extends OsrsWebTestCase
 {
@@ -25,9 +26,19 @@ class ProfileHiscoresTest extends OsrsWebTestCase
         self::assertSelectorTextContains('body', 'Zulrah');
     }
 
-    public function testProfileWithoutAccountsShowsNoPanel(): void
+    public function testOwnProfileWithoutAccountsShowsLinkPrompt(): void
     {
         $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.osrs-hiscores-panel a[href$="/osrs/accounts"]');
+    }
+
+    public function testProfileWithoutAccountsShowsNoPanel(): void
+    {
+        $other = UserFactory::createOne();
+
+        $this->client->request('GET', '/profile/' . $other->getUsername());
 
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.osrs-hiscores-panel');

@@ -8,8 +8,9 @@ class RsnNormalizer
 {
     public static function normalize(string $rsn): string
     {
-        $rsn = strtolower(trim($rsn));
+        $rsn = strtolower($rsn);
         $rsn = str_replace(['-', '_'], ' ', $rsn);
-        return preg_replace('/\s+/', ' ', $rsn) ?? $rsn;
+        $rsn = preg_replace('/\s+/', ' ', $rsn) ?? $rsn;
+        return trim($rsn);
     }
 }

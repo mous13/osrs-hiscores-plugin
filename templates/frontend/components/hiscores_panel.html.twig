@@ -1,4 +1,15 @@
-{% if accounts is not empty %}
+{% if accounts is empty %}
+    {% if app.user is not null and app.user.id == user.id %}
+        <div class="col-xs-12 osrs-hiscores-panel">
+            <div class="card">
+                <div class="card-title">{{ 'osrs.panel.title'|trans }}</div>
+                <div class="card-body">
+                    <a href="{{ path('osrs_accounts') }}">{{ 'osrs.panel.link_prompt'|trans }}</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% else %}
     <div class="col-xs-12 osrs-hiscores-panel">
         <div class="card">
             <div class="card-title">{{ 'osrs.panel.title'|trans }}</div>
@@ -32,7 +43,7 @@
                                     </div>
                                     <div class="grid-xs-2 grid-md-4 gap-2 mb-4">
                                         {% for skill in account.skills|filter(s => s.id != 0) %}
-                                            <div class="border p-2 flex justify-between items-center" title="{{ skill.xp|number_format }} xp">
+                                            <div class="border p-2 flex justify-between items-center" title="{{ skill.xp|number_format }} xp{% if skill.rank > 0 %} · rank {{ skill.rank|number_format }}{% endif %}">
                                                 <span class="text-small">{{ skill.name }}</span>
                                                 <span class="text-bold">{{ skill.level }}</span>
                                             </div>

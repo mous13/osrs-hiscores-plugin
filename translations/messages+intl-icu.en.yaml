@@ -38,8 +38,10 @@ osrs:
         total: 'Total'
         combat: 'Combat'
     admin:
-        menu: 'OSRS Hiscores'
-        menu_accounts: 'Accounts'
+        table:
+            username: 'RuneScape name'
+            game_mode: 'Game mode'
+            fetched_at: 'Fetched at'
         osrs_account:
             crud:
                 single: 'OSRS account'

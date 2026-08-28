@@ -25,6 +25,7 @@ class HiscoresClient
             return $this->httpClient
                 ->request('GET', self::BASE_URL . '/m=' . $gameMode->getHiscoresEndpoint() . '/index_lite.json', [
                     'query' => ['player' => $rsn],
+                    'timeout' => 10,
                 ])
                 ->toArray();
         } catch (ClientExceptionInterface $ex) {

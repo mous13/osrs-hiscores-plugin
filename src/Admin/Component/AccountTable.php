@@ -10,12 +10,17 @@ use DateTimeImmutable;
 use Forumify\Core\Component\Table\AbstractDoctrineTable;
 use Forumify\Core\Entity\User;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 
 #[AsLiveComponent('Osrs\\AccountTable', '@Forumify/components/table/table.html.twig')]
 #[IsGranted('osrs-hiscores.admin.accounts.view')]
 class AccountTable extends AbstractDoctrineTable
 {
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     protected function getEntityClass(): string
     {
         return OsrsAccount::class;
@@ -26,17 +31,21 @@ class AccountTable extends AbstractDoctrineTable
         $this
             ->addColumn('user', [
                 'field' => 'user',
+                'label' => 'Forum user',
                 'renderer' => static fn (User $user) => htmlspecialchars($user->getUsername()),
                 'searchable' => false,
                 'sortable' => false,
             ])
             ->addColumn('username', [
                 'field' => 'username',
+                'label' => 'osrs.admin.table.username',
+                'renderer' => static fn (string $username) => htmlspecialchars($username),
                 'sortable' => true,
             ])
             ->addColumn('gameMode', [
                 'field' => 'gameMode',
-                'renderer' => static fn (GameMode $gameMode) => $gameMode->name,
+                'label' => 'osrs.admin.table.game_mode',
+                'renderer' => fn (GameMode $gameMode) => htmlspecialchars($this->translator->trans($gameMode->getTranslationKey())),
                 'searchable' => false,
                 'sortable' => true,
             ])
@@ -48,6 +57,7 @@ class AccountTable extends AbstractDoctrineTable
             ])
             ->addColumn('fetchedAt', [
                 'field' => 'fetchedAt',
+                'label' => 'osrs.admin.table.fetched_at',
                 'renderer' => static fn (?DateTimeImmutable $fetchedAt) => $fetchedAt?->format('Y-m-d H:i') ?? '',
                 'searchable' => false,
                 'sortable' => true,

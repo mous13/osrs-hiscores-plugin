@@ -11,6 +11,7 @@ use Citadel\OsrsHiscoresPlugin\Hiscores\RsnNormalizer;
 use Citadel\OsrsHiscoresPlugin\Repository\OsrsAccountRepository;
 use Citadel\OsrsHiscoresPlugin\Service\Exception\AccountAlreadyLinkedException;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Forumify\Core\Entity\User;
 
 class OsrsAccountService
@@ -39,7 +40,12 @@ class OsrsAccountService
         $account->setHiscores($hiscores);
         $account->setFetchedAt(new DateTimeImmutable());
         $account->setMain($this->accountRepository->findMainByUser($user) === null);
-        $this->accountRepository->save($account);
+
+        try {
+            $this->accountRepository->save($account);
+        } catch (UniqueConstraintViolationException) {
+            throw new AccountAlreadyLinkedException($rsn);
+        }
 
         return $account;
     }

@@ -1,0 +1,94 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Citadel\OsrsHiscoresPlugin\Service;
+
+use Citadel\OsrsHiscoresPlugin\Entity\GameMode;
+use Citadel\OsrsHiscoresPlugin\Entity\OsrsAccount;
+use Citadel\OsrsHiscoresPlugin\Hiscores\HiscoresClient;
+use Citadel\OsrsHiscoresPlugin\Hiscores\RsnNormalizer;
+use Citadel\OsrsHiscoresPlugin\Repository\OsrsAccountRepository;
+use Citadel\OsrsHiscoresPlugin\Service\Exception\AccountAlreadyLinkedException;
+use DateTimeImmutable;
+use Forumify\Core\Entity\User;
+
+class OsrsAccountService
+{
+    public const REFRESH_COOLDOWN = 300;
+
+    public function __construct(
+        private readonly OsrsAccountRepository $accountRepository,
+        private readonly HiscoresClient $hiscoresClient,
+    ) {
+    }
+
+    public function link(User $user, string $rsn, GameMode $gameMode): OsrsAccount
+    {
+        $rsn = trim($rsn);
+        if ($this->accountRepository->findByNormalizedUsername(RsnNormalizer::normalize($rsn)) !== null) {
+            throw new AccountAlreadyLinkedException($rsn);
+        }
+
+        $hiscores = $this->hiscoresClient->fetch(RsnNormalizer::normalize($rsn), $gameMode);
+
+        $account = new OsrsAccount();
+        $account->setUser($user);
+        $account->setUsername($rsn);
+        $account->setGameMode($gameMode);
+        $account->setHiscores($hiscores);
+        $account->setFetchedAt(new DateTimeImmutable());
+        $account->setMain($this->accountRepository->findMainByUser($user) === null);
+        $this->accountRepository->save($account);
+
+        return $account;
+    }
+
+    public function unlink(OsrsAccount $account): void
+    {
+        $user = $account->getUser();
+        $wasMain = $account->isMain();
+        $this->accountRepository->remove($account);
+
+        if (!$wasMain) {
+            return;
+        }
+
+        $remaining = $this->accountRepository->findByUser($user);
+        $next = $remaining[0] ?? null;
+        if ($next === null) {
+            return;
+        }
+
+        $next->setMain(true);
+        $this->accountRepository->save($next);
+    }
+
+    public function setMain(OsrsAccount $account): void
+    {
+        $current = $this->accountRepository->findMainByUser($account->getUser());
+        if ($current !== null && $current->getId() === $account->getId()) {
+            return;
+        }
+
+        if ($current !== null) {
+            $current->setMain(false);
+            $this->accountRepository->save($current, false);
+        }
+        $account->setMain(true);
+        $this->accountRepository->save($account);
+    }
+
+    public function refresh(OsrsAccount $account): void
+    {
+        $account->setHiscores($this->hiscoresClient->fetch($account->getNormalizedUsername(), $account->getGameMode()));
+        $account->setFetchedAt(new DateTimeImmutable());
+        $this->accountRepository->save($account);
+    }
+
+    public function canRefresh(OsrsAccount $account): bool
+    {
+        $fetchedAt = $account->getFetchedAt();
+        return $fetchedAt === null || $fetchedAt->getTimestamp() + self::REFRESH_COOLDOWN <= time();
+    }
+}

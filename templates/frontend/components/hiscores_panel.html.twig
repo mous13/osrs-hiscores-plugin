@@ -1,6 +1,6 @@
 {% if accounts is empty %}
     {% if app.user is not null and app.user.id == user.id %}
-        <div class="col-xs-12 osrs-hiscores-panel">
+        <div class="osrs-hiscores-panel mt-4">
             <div class="card">
                 <div class="card-title">{{ 'osrs.panel.title'|trans }}</div>
                 <div class="card-body">
@@ -10,7 +10,7 @@
         </div>
     {% endif %}
 {% else %}
-    <div class="col-xs-12 osrs-hiscores-panel">
+    <div class="osrs-hiscores-panel mt-4">
         <div class="card">
             <div class="card-title">{{ 'osrs.panel.title'|trans }}</div>
             <div class="card-body">
@@ -41,9 +41,9 @@
                                             <p><span class="text-bold">{{ account.overallRank|number_format }}</span> {{ 'osrs.panel.overall_rank'|trans }}</p>
                                         {% endif %}
                                     </div>
-                                    <div class="grid-xs-4 grid-md-6 gap-2 mb-4">
+                                    <div class="grid-xs-4 grid-md-4 gap-2 mb-4">
                                         {% for skill in account.skills|filter(s => s.id != 0) %}
-                                            <div class="border p-2 flex justify-between items-center" title="{{ skill.name }} · {{ skill.xp|number_format }} xp{% if skill.rank > 0 %} · rank {{ skill.rank|number_format }}{% endif %}">
+                                            <div class="border p-2 flex items-center gap-2" title="{{ skill.name }} · {{ skill.xp|number_format }} xp{% if skill.rank > 0 %} · rank {{ skill.rank|number_format }}{% endif %}">
                                                 {% if skill.name|lower in iconSkills %}
                                                     <img src="{{ path('osrs_skill_icon', { skill: skill.name|lower }) }}" width="16" height="16" alt="{{ skill.name }}">
                                                 {% else %}

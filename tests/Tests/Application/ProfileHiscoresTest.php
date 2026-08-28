@@ -22,8 +22,9 @@ class ProfileHiscoresTest extends OsrsWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Lynx Titan');
-        self::assertSelectorTextContains('body', 'Attack');
         self::assertSelectorTextContains('body', 'Zulrah');
+        self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/attack"]');
+        self::assertSelectorNotExists('.osrs-hiscores-panel details');
     }
 
     public function testOwnProfileWithoutAccountsShowsLinkPrompt(): void

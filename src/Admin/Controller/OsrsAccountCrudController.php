@@ -8,6 +8,7 @@ use Citadel\OsrsHiscoresPlugin\Entity\OsrsAccount;
 use Forumify\Admin\Crud\AbstractCrudController;
 use LogicException;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -44,17 +45,24 @@ class OsrsAccountCrudController extends AbstractCrudController
         throw new LogicException('OSRS accounts cannot be created or edited.');
     }
 
-    #[Route('/{id}/verify', '_verify')]
+    #[Route('/{id}/verify', '_verify', methods: 'POST')]
     #[IsGranted('osrs-hiscores.admin.accounts.manage')]
-    public function verify(OsrsAccount $account): Response
+    public function verify(Request $request, OsrsAccount $account): Response
     {
-        $account->setVerified(true);
-        $account->setChallengeSkill(null);
-        $account->setChallengeXp(null);
-        $account->setChallengeExpiresAt(null);
-        $this->repository->save($account);
+        $token = $request->request->getString('_token');
+        if (!$this->isCsrfTokenValid("osrs-admin-verify-{$account->getId()}", $token)) {
+            throw $this->createAccessDeniedException();
+        }
 
-        $this->addFlash('success', 'osrs.admin.verified');
+        if (!$account->isVerified()) {
+            $account->setVerified(true);
+            $account->setChallengeSkill(null);
+            $account->setChallengeXp(null);
+            $account->setChallengeExpiresAt(null);
+            $this->repository->save($account);
+            $this->addFlash('success', 'osrs.admin.verified');
+        }
+
         return $this->redirectToRoute('osrs_admin_account_list');
     }
 }

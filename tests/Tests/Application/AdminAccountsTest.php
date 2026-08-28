@@ -34,14 +34,28 @@ class AdminAccountsTest extends OsrsWebTestCase
 
     public function testAdminCanVerifyAccount(): void
     {
-        $account = OsrsAccountFactory::createOne(['username' => 'NeedsCheck', 'verified' => false]);
+        OsrsAccountFactory::createOne(['username' => 'NeedsCheck', 'verified' => false]);
 
-        $this->client->request('GET', '/admin/osrs/accounts/' . $account->getId() . '/verify');
+        $crawler = $this->client->request('GET', '/admin/osrs/accounts');
+        $form = $crawler->filter('form[action$="/verify"]')->form();
+        $this->client->submit($form);
 
         self::assertResponseIsSuccessful();
         $verified = self::getContainer()->get(OsrsAccountRepository::class)->findByNormalizedUsername('needscheck');
         self::assertTrue($verified->isVerified());
         self::assertNull($verified->getChallengeSkill());
+    }
+
+    public function testAdminVerifyRejectsGet(): void
+    {
+        $account = OsrsAccountFactory::createOne(['username' => 'GetProbe', 'verified' => false]);
+
+        $this->client->request('GET', '/admin/osrs/accounts/' . $account->getId() . '/verify');
+
+        self::assertResponseStatusCodeSame(404);
+        self::assertFalse(
+            self::getContainer()->get(OsrsAccountRepository::class)->findByNormalizedUsername('getprobe')->isVerified(),
+        );
     }
 
     public function testForbiddenForRegularUser(): void

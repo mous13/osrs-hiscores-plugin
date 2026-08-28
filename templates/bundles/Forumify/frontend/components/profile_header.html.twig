@@ -9,7 +9,7 @@
 {% endblock %}
 {% block profile_user_stats %}
     {{ parent() }}
-    {% set osrsMain = repository('OsrsAccount').findMainByUser(user) %}
+    {% set osrsMain = repository('OsrsAccount').findVerifiedMainByUser(user) %}
     {% if osrsMain is not null %}
         <p class="mb-2 osrs-header-stats">
             <span class="text-bold">{{ osrsMain.username }}</span>

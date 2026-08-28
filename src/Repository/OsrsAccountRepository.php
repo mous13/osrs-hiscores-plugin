@@ -23,6 +23,19 @@ class OsrsAccountRepository extends AbstractRepository
         return $this->findOneBy(['user' => $user, 'main' => true]);
     }
 
+    public function findVerifiedMainByUser(User $user): ?OsrsAccount
+    {
+        return $this->findOneBy(['user' => $user, 'main' => true, 'verified' => true]);
+    }
+
+    /**
+     * @return array<OsrsAccount>
+     */
+    public function findVerifiedByUser(User $user): array
+    {
+        return $this->findBy(['user' => $user, 'verified' => true], ['main' => 'DESC', 'createdAt' => 'ASC']);
+    }
+
     /**
      * @return array<OsrsAccount>
      */

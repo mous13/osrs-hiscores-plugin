@@ -9,6 +9,8 @@ use Citadel\OsrsHiscoresPlugin\Entity\OsrsAccount;
 use DateTimeImmutable;
 use Forumify\Core\Component\Table\AbstractDoctrineTable;
 use Forumify\Core\Entity\User;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
@@ -17,8 +19,11 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 #[IsGranted('osrs-hiscores.admin.accounts.view')]
 class AccountTable extends AbstractDoctrineTable
 {
-    public function __construct(private readonly TranslatorInterface $translator)
-    {
+    public function __construct(
+        private readonly TranslatorInterface $translator,
+        private readonly UrlGeneratorInterface $router,
+        private readonly CsrfTokenManagerInterface $csrfTokenManager,
+    ) {
     }
 
     protected function getEntityClass(): string
@@ -86,9 +91,21 @@ class AccountTable extends AbstractDoctrineTable
 
         $actions = '';
         if (!$account->isVerified()) {
-            $actions .= $this->renderAction('osrs_admin_account_verify', ['id' => $id], 'seal-check');
+            $actions .= $this->renderVerifyAction($id);
         }
+        $actions .= $this->renderAction('osrs_admin_account_delete', ['identifier' => $id], 'x');
 
-        return $actions . $this->renderAction('osrs_admin_account_delete', ['identifier' => $id], 'x');
+        return "<div class='flex items-center gap-1'>$actions</div>";
+    }
+
+    private function renderVerifyAction(int $id): string
+    {
+        $url = $this->router->generate('osrs_admin_account_verify', ['id' => $id]);
+        $token = htmlspecialchars($this->csrfTokenManager->getToken("osrs-admin-verify-$id")->getValue());
+
+        return "<form method='post' action='$url'>"
+            . "<input type='hidden' name='_token' value='$token'>"
+            . "<button type='submit' class='btn-link btn-icon btn-small'><i class='ph ph-seal-check'></i></button>"
+            . '</form>';
     }
 }

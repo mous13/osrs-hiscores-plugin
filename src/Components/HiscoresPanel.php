@@ -24,7 +24,7 @@ class HiscoresPanel
     #[ExposeInTemplate]
     public function getAccounts(): array
     {
-        return $this->accountRepository->findByUser($this->user);
+        return $this->accountRepository->findVerifiedByUser($this->user);
     }
 
     #[ExposeInTemplate]

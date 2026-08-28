@@ -32,16 +32,13 @@
                     {% block tabpanels %}
                         {% for account in accounts %}
                             <div id="osrs-account-{{ account.id }}">
-                                {% if account.main or not account.verified or account.gameMode.value != 'main' %}
+                                {% if account.main or account.gameMode.value != 'main' %}
                                     <div class="flex items-center gap-2 mb-4">
                                         {% if account.gameMode.value != 'main' %}
                                             <span class="tag">{{ account.gameMode.translationKey|trans }}</span>
                                         {% endif %}
                                         {% if account.main %}
                                             <span class="tag">{{ 'osrs.accounts.main'|trans }}</span>
-                                        {% endif %}
-                                        {% if not account.verified %}
-                                            <span class="tag">{{ 'osrs.accounts.unverified'|trans }}</span>
                                         {% endif %}
                                     </div>
                                 {% endif %}

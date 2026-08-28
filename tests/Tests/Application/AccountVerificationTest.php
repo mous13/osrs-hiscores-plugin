@@ -144,13 +144,34 @@ class AccountVerificationTest extends OsrsWebTestCase
         self::assertTrue($this->repository->findByNormalizedUsername('retry acc')->hasActiveChallenge());
     }
 
-    public function testUnverifiedTagShownOnPanel(): void
+    public function testUnverifiedAccountHiddenFromProfile(): void
     {
-        $this->accountService->link($this->user, 'Tagged', GameMode::Main);
+        $this->accountService->link($this->user, 'Hidden Acc', GameMode::Main);
 
         $this->client->request('GET', '/profile/' . $this->user->getUsername());
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.osrs-hiscores-panel', 'Unverified');
+        self::assertSelectorTextNotContains('.osrs-hiscores-panel', 'Hidden Acc');
+        self::assertSelectorExists('.osrs-hiscores-panel a[href$="/osrs/accounts"]');
+        self::assertSelectorNotExists('.osrs-header-stats');
+    }
+
+    public function testVerifiedAccountShownOnProfile(): void
+    {
+        $account = $this->accountService->link($this->user, 'Shown Acc', GameMode::Main);
+        FakeHiscoresClient::$xpOverrides['shown acc'] = [$account->getChallengeSkill() => 500000];
+        $this->verificationService->verify($account);
+
+        $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.osrs-hiscores-panel', 'Shown Acc');
+        self::assertSelectorTextContains('.osrs-header-stats', 'Shown Acc');
+    }
+
+    protected function tearDown(): void
+    {
+        FakeHiscoresClient::$xpOverrides = [];
+        parent::tearDown();
     }
 }

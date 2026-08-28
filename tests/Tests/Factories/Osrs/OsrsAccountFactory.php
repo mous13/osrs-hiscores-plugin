@@ -26,6 +26,7 @@ class OsrsAccountFactory extends PersistentObjectFactory
             'username' => self::faker()->unique()->regexify('[A-Za-z0-9]{4,12}'),
             'gameMode' => GameMode::Main,
             'main' => true,
+            'verified' => true,
         ];
     }
 }

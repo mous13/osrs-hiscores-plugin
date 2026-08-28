@@ -167,13 +167,6 @@ class OsrsAccount
             && $this->challengeExpiresAt > new DateTimeImmutable();
     }
 
-    public function hasExpiredChallenge(): bool
-    {
-        return $this->challengeSkill !== null
-            && $this->challengeExpiresAt !== null
-            && $this->challengeExpiresAt <= new DateTimeImmutable();
-    }
-
     public function getSkills(): array
     {
         return $this->hiscores['skills'] ?? [];

@@ -30,7 +30,7 @@ class OsrsAccountService
         $rsn = trim($rsn);
         $existing = $this->accountRepository->findByNormalizedUsername(RsnNormalizer::normalize($rsn));
         if ($existing !== null) {
-            if ($existing->isVerified() || !$existing->hasExpiredChallenge()) {
+            if ($existing->isVerified() || $existing->hasActiveChallenge()) {
                 throw new AccountAlreadyLinkedException($rsn);
             }
             $this->unlink($existing);

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Citadel\OsrsHiscoresPlugin\Service;
 
-use Citadel\OsrsHiscoresPlugin\Entity\GameMode;
 use Citadel\OsrsHiscoresPlugin\Entity\OsrsAccount;
+use Citadel\OsrsHiscoresPlugin\Hiscores\GameModeDetector;
 use Citadel\OsrsHiscoresPlugin\Hiscores\HiscoresClient;
 use Citadel\OsrsHiscoresPlugin\Hiscores\RsnNormalizer;
 use Citadel\OsrsHiscoresPlugin\Repository\OsrsAccountRepository;
@@ -21,11 +21,12 @@ class OsrsAccountService
     public function __construct(
         private readonly OsrsAccountRepository $accountRepository,
         private readonly HiscoresClient $hiscoresClient,
+        private readonly GameModeDetector $gameModeDetector,
         private readonly AccountVerificationService $verificationService,
     ) {
     }
 
-    public function link(User $user, string $rsn, GameMode $gameMode): OsrsAccount
+    public function link(User $user, string $rsn): OsrsAccount
     {
         $rsn = trim($rsn);
         $existing = $this->accountRepository->findByNormalizedUsername(RsnNormalizer::normalize($rsn));
@@ -36,13 +37,13 @@ class OsrsAccountService
             $this->unlink($existing);
         }
 
-        $hiscores = $this->hiscoresClient->fetch(RsnNormalizer::normalize($rsn), $gameMode);
+        $detection = $this->gameModeDetector->detect(RsnNormalizer::normalize($rsn));
 
         $account = new OsrsAccount();
         $account->setUser($user);
         $account->setUsername($rsn);
-        $account->setGameMode($gameMode);
-        $account->setHiscores($hiscores);
+        $account->setGameMode($detection->gameMode);
+        $account->setHiscores($detection->hiscores);
         $account->setFetchedAt(new DateTimeImmutable());
         $account->setMain($this->accountRepository->findMainByUser($user) === null);
 

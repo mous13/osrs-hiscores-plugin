@@ -25,6 +25,9 @@
                     {% block tabs %}
                         {% for account in accounts %}
                             <button class="btn-link" data-tab-id="osrs-account-{{ account.id }}">
+                                {% if account.gameMode.iconSlug is not null %}
+                                    <img src="{{ path('osrs_skill_icon', { skill: account.gameMode.iconSlug }) }}" width="10" height="13" alt="{{ account.gameMode.translationKey|trans }}">
+                                {% endif %}
                                 {{ account.username }}
                             </button>
                         {% endfor %}

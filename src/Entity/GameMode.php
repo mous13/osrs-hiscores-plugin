@@ -25,4 +25,14 @@ enum GameMode: string
     {
         return 'osrs.game_mode.' . $this->value;
     }
+
+    public function getIconSlug(): ?string
+    {
+        return match ($this) {
+            self::Main => null,
+            self::Ironman => 'ironman',
+            self::HardcoreIronman => 'hardcore',
+            self::UltimateIronman => 'ultimate',
+        };
+    }
 }

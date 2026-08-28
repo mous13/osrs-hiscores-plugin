@@ -24,6 +24,9 @@
                             {% for account in accounts %}
                                 <li class="p-4 flex items-center justify-between gap-2{% if not loop.last %} border-b{% endif %}">
                                     <div>
+                                        {% if account.gameMode.iconSlug is not null %}
+                                            <img src="{{ path('osrs_skill_icon', { skill: account.gameMode.iconSlug }) }}" width="10" height="13" alt="{{ account.gameMode.translationKey|trans }}">
+                                        {% endif %}
                                         <span class="text-bold">{{ account.username }}</span>
                                         {% if account.gameMode.value != 'main' %}
                                             <span class="tag ml-2">{{ account.gameMode.translationKey|trans }}</span>

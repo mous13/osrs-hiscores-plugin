@@ -19,7 +19,6 @@ osrs:
         unverified: 'Unverified'
         form:
             username: 'Character name'
-            game_mode: 'Game mode'
             link: 'Link account'
         challenge:
             instructions: 'Gain any XP in {skill}, log out of the game, then verify.'

@@ -16,7 +16,6 @@ class AccountControllerTest extends OsrsWebTestCase
 
         $this->client->submitForm('Link account', [
             'link_account[username]' => 'Lynx Titan',
-            'link_account[gameMode]' => 'main',
         ]);
         self::assertResponseIsSuccessful();
 
@@ -32,7 +31,6 @@ class AccountControllerTest extends OsrsWebTestCase
         $this->client->request('GET', '/osrs/accounts');
         $this->client->submitForm('Link account', [
             'link_account[username]' => 'Ghost',
-            'link_account[gameMode]' => 'main',
         ]);
 
         self::assertResponseIsSuccessful();

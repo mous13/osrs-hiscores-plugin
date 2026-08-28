@@ -4,6 +4,9 @@
     {% set osrsMain = repository('OsrsAccount').findVerifiedMainByUser(item.createdBy) %}
     {% if osrsMain is not null %}
         <div class="text-small hide-phone mt-2 osrs-comment-stats flex items-center justify-center gap-1">
+            {% if osrsMain.gameMode.iconSlug is not null %}
+                <img src="{{ path('osrs_skill_icon', { skill: osrsMain.gameMode.iconSlug }) }}" width="10" height="13" alt="{{ osrsMain.gameMode.translationKey|trans }}">
+            {% endif %}
             {{ osrsMain.username }}
             {% if osrsMain.totalLevel is not null %}
                 <img src="{{ path('osrs_skill_icon', { skill: 'total' }) }}" width="14" height="14" alt="{{ 'osrs.panel.total_level'|trans }}">

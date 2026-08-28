@@ -154,7 +154,7 @@ class AccountController extends AbstractController
         $data = $form->getData();
 
         try {
-            $this->accountService->link($user, $data['username'], $data['gameMode']);
+            $this->accountService->link($user, $data['username']);
         } catch (AccountAlreadyLinkedException) {
             $form->get('username')->addError(new FormError($this->translator->trans('osrs.accounts.already_linked')));
             return null;

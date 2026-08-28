@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PluginTests\Tests\Application;
 
-use Citadel\OsrsHiscoresPlugin\Entity\GameMode;
 use Citadel\OsrsHiscoresPlugin\Repository\OsrsAccountRepository;
 use Citadel\OsrsHiscoresPlugin\Service\AccountVerificationService;
 use Citadel\OsrsHiscoresPlugin\Service\Exception\AccountAlreadyLinkedException;
@@ -30,7 +29,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testLinkIssuesChallenge(): void
     {
-        $account = $this->accountService->link($this->user, 'Fresh Acc', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Fresh Acc');
 
         self::assertFalse($account->isVerified());
         self::assertNotNull($account->getChallengeSkill());
@@ -41,7 +40,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testVerifySucceedsAfterXpGain(): void
     {
-        $account = $this->accountService->link($this->user, 'Gainer', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Gainer');
         $skill = $account->getChallengeSkill();
 
         FakeHiscoresClient::$xpOverrides['gainer'] = [$skill => 250000];
@@ -55,7 +54,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testVerifyFailsWithoutXpGain(): void
     {
-        $account = $this->accountService->link($this->user, 'Idler', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Idler');
 
         self::assertFalse($this->verificationService->verify($account));
         self::assertFalse($account->isVerified());
@@ -65,11 +64,11 @@ class AccountVerificationTest extends OsrsWebTestCase
     public function testExpiredUnverifiedClaimIsDisplaced(): void
     {
         $squatter = UserFactory::createOne();
-        $stale = $this->accountService->link($squatter, 'Contested', GameMode::Main);
+        $stale = $this->accountService->link($squatter, 'Contested');
         $stale->setChallengeExpiresAt(new DateTimeImmutable('-1 hour'));
         $this->repository->save($stale);
 
-        $account = $this->accountService->link($this->user, 'Contested', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Contested');
 
         self::assertSame($this->user->getId(), $account->getUser()->getId());
         self::assertSame(
@@ -81,16 +80,16 @@ class AccountVerificationTest extends OsrsWebTestCase
     public function testActiveUnverifiedClaimIsProtected(): void
     {
         $holder = UserFactory::createOne();
-        $this->accountService->link($holder, 'Pending', GameMode::Main);
+        $this->accountService->link($holder, 'Pending');
 
         $this->expectException(AccountAlreadyLinkedException::class);
-        $this->accountService->link($this->user, 'Pending', GameMode::Main);
+        $this->accountService->link($this->user, 'Pending');
     }
 
     public function testVerifiedClaimIsPermanent(): void
     {
         $owner = UserFactory::createOne();
-        $verified = $this->accountService->link($owner, 'Owned', GameMode::Main);
+        $verified = $this->accountService->link($owner, 'Owned');
         $verified->setVerified(true);
         $verified->setChallengeSkill(null);
         $verified->setChallengeXp(null);
@@ -98,12 +97,12 @@ class AccountVerificationTest extends OsrsWebTestCase
         $this->repository->save($verified);
 
         $this->expectException(AccountAlreadyLinkedException::class);
-        $this->accountService->link($this->user, 'Owned', GameMode::Main);
+        $this->accountService->link($this->user, 'Owned');
     }
 
     public function testNoChallengePossibleWhenAllSkillsMaxed(): void
     {
-        $account = $this->accountService->link($this->user, 'Maxed Out', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Maxed Out');
         $hiscores = $account->getHiscores();
         foreach ($hiscores['skills'] as $i => $skill) {
             $hiscores['skills'][$i]['xp'] = 200000000;
@@ -117,7 +116,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testVerifyActionOnAccountsPage(): void
     {
-        $account = $this->accountService->link($this->user, 'Page Acc', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Page Acc');
         FakeHiscoresClient::$xpOverrides['page acc'] = [$account->getChallengeSkill() => 999999];
 
         $crawler = $this->client->request('GET', '/osrs/accounts');
@@ -132,7 +131,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testNewChallengeActionAfterExpiry(): void
     {
-        $account = $this->accountService->link($this->user, 'Retry Acc', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Retry Acc');
         $account->setChallengeExpiresAt(new DateTimeImmutable('-1 hour'));
         $this->repository->save($account);
 
@@ -146,7 +145,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testUnverifiedAccountHiddenFromProfile(): void
     {
-        $this->accountService->link($this->user, 'Hidden Acc', GameMode::Main);
+        $this->accountService->link($this->user, 'Hidden Acc');
 
         $this->client->request('GET', '/profile/' . $this->user->getUsername());
 
@@ -158,7 +157,7 @@ class AccountVerificationTest extends OsrsWebTestCase
 
     public function testVerifiedAccountShownOnProfile(): void
     {
-        $account = $this->accountService->link($this->user, 'Shown Acc', GameMode::Main);
+        $account = $this->accountService->link($this->user, 'Shown Acc');
         FakeHiscoresClient::$xpOverrides['shown acc'] = [$account->getChallengeSkill() => 500000];
         $this->verificationService->verify($account);
 

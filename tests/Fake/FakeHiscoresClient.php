@@ -14,6 +14,7 @@ use PluginTests\Fixture\HiscoresFixture;
 class FakeHiscoresClient extends HiscoresClient
 {
     public static array $xpOverrides = [];
+    public static array $modes = [];
 
     public function __construct()
     {
@@ -28,6 +29,19 @@ class FakeHiscoresClient extends HiscoresClient
         if ($normalized === 'downtime') {
             throw new HiscoresUnavailableException();
         }
+        if (!$this->isOnBoard(self::$modes[$normalized] ?? GameMode::Main, $gameMode)) {
+            throw new PlayerNotFoundException($rsn);
+        }
         return HiscoresFixture::create($rsn, [], self::$xpOverrides[$normalized] ?? []);
+    }
+
+    private function isOnBoard(GameMode $actual, GameMode $board): bool
+    {
+        return match ($board) {
+            GameMode::Main => true,
+            GameMode::Ironman => $actual !== GameMode::Main,
+            GameMode::HardcoreIronman => $actual === GameMode::HardcoreIronman,
+            GameMode::UltimateIronman => $actual === GameMode::UltimateIronman,
+        };
     }
 }

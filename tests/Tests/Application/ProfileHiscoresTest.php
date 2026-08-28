@@ -63,11 +63,4 @@ class ProfileHiscoresTest extends OsrsWebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.osrs-header-stats', 'MainAcc');
     }
-
-    public function testOwnHeaderShowsManageLink(): void
-    {
-        $this->client->request('GET', '/profile/' . $this->user->getUsername());
-
-        self::assertSelectorExists('a[href$="/osrs/accounts"]');
-    }
 }

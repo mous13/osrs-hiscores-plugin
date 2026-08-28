@@ -48,19 +48,26 @@
                                 {% if account.hiscores is null %}
                                     <p class="text-secondary">{{ 'osrs.panel.never_fetched'|trans }}</p>
                                 {% else %}
-                                    <div class="flex gap-4 mb-4">
-                                        <p class="flex items-center gap-1">
-                                            <img src="{{ path('osrs_skill_icon', { skill: 'total' }) }}" width="16" height="16" alt="{{ 'osrs.panel.total_level'|trans }}">
-                                            <span class="text-bold">{{ account.totalLevel }}</span>
-                                            {{ 'osrs.panel.total_level'|trans }}
-                                        </p>
-                                        <p class="flex items-center gap-1">
-                                            <img src="{{ path('osrs_skill_icon', { skill: 'combat' }) }}" width="16" height="16" alt="{{ 'osrs.panel.combat_level'|trans }}">
-                                            <span class="text-bold">{{ account.combatLevel }}</span>
-                                            {{ 'osrs.panel.combat_level'|trans }}
-                                        </p>
+                                    <div class="flex justify-center gap-8 mb-4">
+                                        <div class="flex flex-col items-center">
+                                            <span class="flex items-center gap-1">
+                                                <img src="{{ path('osrs_skill_icon', { skill: 'total' }) }}" width="16" height="16" alt="{{ 'osrs.panel.total_level'|trans }}">
+                                                <span class="text-bold text-large">{{ account.totalLevel }}</span>
+                                            </span>
+                                            <span class="text-small text-secondary">{{ 'osrs.panel.total_level'|trans }}</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <span class="flex items-center gap-1">
+                                                <img src="{{ path('osrs_skill_icon', { skill: 'combat' }) }}" width="16" height="16" alt="{{ 'osrs.panel.combat_level'|trans }}">
+                                                <span class="text-bold text-large">{{ account.combatLevel }}</span>
+                                            </span>
+                                            <span class="text-small text-secondary">{{ 'osrs.panel.combat_level'|trans }}</span>
+                                        </div>
                                         {% if account.overallRank is not null %}
-                                            <p><span class="text-bold">{{ account.overallRank|number_format }}</span> {{ 'osrs.panel.overall_rank'|trans }}</p>
+                                            <div class="flex flex-col items-center">
+                                                <span class="text-bold text-large">{{ account.overallRank|number_format }}</span>
+                                                <span class="text-small text-secondary">{{ 'osrs.panel.overall_rank'|trans }}</span>
+                                            </div>
                                         {% endif %}
                                     </div>
                                     <div class="grid-xs-4 grid-md-4 gap-2 mb-4">

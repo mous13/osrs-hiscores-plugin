@@ -15,6 +15,3 @@ services:
 
     Citadel\OsrsHiscoresPlugin\Hiscores\HiscoresClient:
         class: PluginTests\Fake\FakeHiscoresClient
-
-    Citadel\OsrsHiscoresPlugin\Service\OsrsAccountService:
-        public: true

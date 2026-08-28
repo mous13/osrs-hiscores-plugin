@@ -1,0 +1,70 @@
+{% extends '@Forumify/frontend/base.html.twig' %}
+{% block title_page %}{{ 'osrs.accounts.title'|trans }}{% endblock %}
+{% block body %}
+    <div class="grid gap-4">
+        <div class="col-xs-12 col-md-4">
+            <div class="card">
+                <div class="card-title">{{ 'osrs.accounts.link_title'|trans }}</div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    {{ form_widget(form) }}
+                    <button type="submit" class="btn-primary">{{ 'osrs.accounts.form.link'|trans }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-8">
+            <div class="card">
+                <div class="card-title">{{ 'osrs.accounts.title'|trans }}</div>
+                <div class="card-body p-0">
+                    {% if accounts is empty %}
+                        <p class="p-4 text-secondary">{{ 'osrs.accounts.none'|trans }}</p>
+                    {% else %}
+                        <ul>
+                            {% for account in accounts %}
+                                <li class="p-4 flex items-center justify-between gap-2{% if not loop.last %} border-b{% endif %}">
+                                    <div>
+                                        <span class="text-bold">{{ account.username }}</span>
+                                        <span class="tag ml-2">{{ account.gameMode.translationKey|trans }}</span>
+                                        {% if account.main %}
+                                            <span class="tag ml-2">{{ 'osrs.accounts.main'|trans }}</span>
+                                        {% endif %}
+                                        <p class="text-small text-secondary">
+                                            {% if account.fetchedAt is not null %}
+                                                {{ 'osrs.accounts.fetched_at'|trans({ date: account.fetchedAt|date('d M Y H:i') }) }}
+                                            {% else %}
+                                                {{ 'osrs.panel.never_fetched'|trans }}
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        {% if not account.main %}
+                                            <form method="post" action="{{ path('osrs_accounts_main', { id: account.id }) }}">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-main-' ~ account.id) }}">
+                                                <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.set_main'|trans }}" title="{{ 'osrs.accounts.set_main'|trans }}">
+                                                    <i class="ph ph-star"></i>
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                        <form method="post" action="{{ path('osrs_accounts_refresh', { id: account.id }) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-refresh-' ~ account.id) }}">
+                                            <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.refresh'|trans }}" title="{{ 'osrs.accounts.refresh'|trans }}">
+                                                <i class="ph ph-arrows-clockwise"></i>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{{ path('osrs_accounts_unlink', { id: account.id }) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-unlink-' ~ account.id) }}">
+                                            <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.unlink'|trans }}" title="{{ 'osrs.accounts.unlink'|trans }}">
+                                                <i class="ph ph-x"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

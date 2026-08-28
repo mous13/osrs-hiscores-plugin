@@ -1,0 +1,46 @@
+osrs:
+    accounts:
+        title: 'RuneScape Accounts'
+        link_title: 'Link an account'
+        none: 'No accounts linked yet.'
+        main: 'Main'
+        set_main: 'Set as main'
+        unlink: 'Unlink'
+        refresh: 'Refresh hiscores'
+        fetched_at: 'Hiscores fetched {date}'
+        linked: 'Account linked.'
+        unlinked: 'Account unlinked.'
+        main_set: 'Main account updated.'
+        refreshed: 'Hiscores refreshed.'
+        refresh_cooldown: 'Hiscores were refreshed recently, try again in a few minutes.'
+        already_linked: 'This RuneScape account is already linked to a forum user.'
+        not_found: 'This player was not found on the hiscores.'
+        unavailable: 'The OSRS hiscores are currently unavailable, try again later.'
+        form:
+            username: 'Character name'
+            game_mode: 'Game mode'
+            link: 'Link account'
+    game_mode:
+        main: 'Main'
+        ironman: 'Ironman'
+        hardcore_ironman: 'Hardcore Ironman'
+        ultimate_ironman: 'Ultimate Ironman'
+    panel:
+        title: 'OSRS Hiscores'
+        total_level: 'Total level'
+        combat_level: 'Combat level'
+        overall_rank: 'Overall rank'
+        activities: 'Bosses & activities'
+        never_fetched: 'Hiscores not fetched yet.'
+        link_prompt: 'Link your RuneScape account'
+        manage: 'Manage RuneScape accounts'
+    profile:
+        total: 'Total'
+        combat: 'Combat'
+    admin:
+        menu: 'OSRS Hiscores'
+        menu_accounts: 'Accounts'
+        osrs_account:
+            crud:
+                single: 'OSRS account'
+                plural: 'OSRS accounts'

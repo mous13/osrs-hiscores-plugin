@@ -1,0 +1,22 @@
+{% extends '!@Forumify/frontend/components/profile_header.html.twig' %}
+{% block profile_user_actions %}
+    {% if this.showUserActions and app.user is not null and app.user.id == user.id %}
+        <a class="btn-outlined btn-icon" aria-label="{{ 'osrs.panel.manage'|trans }}" title="{{ 'osrs.panel.manage'|trans }}" href="{{ path('osrs_accounts') }}">
+            <i class="ph ph-sword"></i>
+        </a>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
+{% block profile_user_stats %}
+    {{ parent() }}
+    {% set osrsMain = repository('OsrsAccount').findMainByUser(user) %}
+    {% if osrsMain is not null %}
+        <p class="mb-2 osrs-header-stats">
+            <span class="text-bold">{{ osrsMain.username }}</span>
+            {% if osrsMain.totalLevel is not null %}
+                <span class="text-bold ml-4">{{ osrsMain.totalLevel }}</span> {{ 'osrs.profile.total'|trans }}
+                <span class="text-bold ml-4">{{ osrsMain.combatLevel }}</span> {{ 'osrs.profile.combat'|trans }}
+            {% endif %}
+        </p>
+    {% endif %}
+{% endblock %}

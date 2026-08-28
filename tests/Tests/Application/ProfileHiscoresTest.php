@@ -32,4 +32,25 @@ class ProfileHiscoresTest extends OsrsWebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.osrs-hiscores-panel');
     }
+
+    public function testHeaderShowsMainAccountStats(): void
+    {
+        OsrsAccountFactory::createOne([
+            'user' => $this->user,
+            'username' => 'MainAcc',
+            'hiscores' => HiscoresFixture::create('MainAcc'),
+        ]);
+
+        $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.osrs-header-stats', 'MainAcc');
+    }
+
+    public function testOwnHeaderShowsManageLink(): void
+    {
+        $this->client->request('GET', '/profile/' . $this->user->getUsername());
+
+        self::assertSelectorExists('a[href$="/osrs/accounts"]');
+    }
 }

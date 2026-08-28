@@ -104,7 +104,7 @@ class AccountVerificationTest extends OsrsWebTestCase
     {
         $account = $this->accountService->link($this->user, 'Maxed Out');
         $hiscores = $account->getHiscores();
-        foreach ($hiscores['skills'] as $i => $skill) {
+        foreach (array_keys($hiscores['skills']) as $i) {
             $hiscores['skills'][$i]['xp'] = 200000000;
         }
         $account->setHiscores($hiscores);

@@ -37,6 +37,7 @@ osrs:
         ultimate_ironman: 'Ultimate Ironman'
     panel:
         title: 'OSRS Hiscores'
+        skills: 'Skills'
         total_level: 'Total level'
         combat_level: 'Combat level'
         overall_rank: 'Overall rank'

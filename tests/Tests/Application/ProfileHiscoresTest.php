@@ -26,7 +26,9 @@ class ProfileHiscoresTest extends OsrsWebTestCase
         self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/attack"]');
         self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/total"]');
         self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/combat"]');
-        self::assertSelectorNotExists('.osrs-hiscores-panel details');
+        self::assertSelectorNotExists('.osrs-hiscores-panel .modal');
+        self::assertSelectorExists('.osrs-hiscores-panel [data-tab-id$="-skills"], .osrs-hiscores-panel [data-tab-id^="osrs-skills-"]');
+        self::assertSelectorExists('.osrs-hiscores-panel [data-tab-id^="osrs-activities-"]');
         self::assertSelectorExists('.osrs-hiscores-panel a[href$="/osrs/accounts"]');
     }
 

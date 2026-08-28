@@ -70,29 +70,46 @@
                                             </div>
                                         {% endif %}
                                     </div>
-                                    <div class="grid-xs-4 grid-md-4 gap-2 mb-4">
-                                        {% for skill in account.skills|filter(s => s.id != 0) %}
-                                            <div class="border p-2 flex items-center gap-2" title="{{ skill.name }} · {{ skill.xp|number_format }} xp{% if skill.rank > 0 %} · rank {{ skill.rank|number_format }}{% endif %}">
-                                                {% if skill.name|lower in iconSkills %}
-                                                    <img src="{{ path('osrs_skill_icon', { skill: skill.name|lower }) }}" width="16" height="16" alt="{{ skill.name }}">
-                                                {% else %}
-                                                    <span class="text-small">{{ skill.name }}</span>
-                                                {% endif %}
-                                                <span class="text-bold">{{ skill.level }}</span>
-                                            </div>
-                                        {% endfor %}
-                                    </div>
-                                    {% if account.rankedActivities is not empty %}
-                                        <p class="text-bold mb-2">{{ 'osrs.panel.activities'|trans }}</p>
-                                        <div class="grid-xs-1 grid-md-2 gap-2">
-                                            {% for activity in account.rankedActivities %}
-                                                <div class="border p-2 flex justify-between items-center">
-                                                    <span class="text-small">{{ activity.name }}</span>
-                                                    <span class="text-bold">{{ activity.score|number_format }}</span>
+                                    {% embed '@Forumify/components/tabs.html.twig' %}
+                                        {% block tabs %}
+                                            <button class="btn-link" data-tab-id="osrs-skills-{{ account.id }}">
+                                                {{ 'osrs.panel.skills'|trans }}
+                                            </button>
+                                            {% if account.rankedActivities is not empty %}
+                                                <button class="btn-link" data-tab-id="osrs-activities-{{ account.id }}">
+                                                    {{ 'osrs.panel.activities'|trans }}
+                                                </button>
+                                            {% endif %}
+                                        {% endblock %}
+                                        {% block tabpanels %}
+                                            <div id="osrs-skills-{{ account.id }}">
+                                                <div class="grid-xs-4 grid-md-4 gap-2">
+                                                    {% for skill in account.skills|filter(s => s.id != 0) %}
+                                                        <div class="border p-2 flex items-center gap-2" title="{{ skill.name }} · {{ skill.xp|number_format }} xp{% if skill.rank > 0 %} · rank {{ skill.rank|number_format }}{% endif %}">
+                                                            {% if skill.name|lower in iconSkills %}
+                                                                <img src="{{ path('osrs_skill_icon', { skill: skill.name|lower }) }}" width="16" height="16" alt="{{ skill.name }}">
+                                                            {% else %}
+                                                                <span class="text-small">{{ skill.name }}</span>
+                                                            {% endif %}
+                                                            <span class="text-bold">{{ skill.level }}</span>
+                                                        </div>
+                                                    {% endfor %}
                                                 </div>
-                                            {% endfor %}
-                                        </div>
-                                    {% endif %}
+                                            </div>
+                                            {% if account.rankedActivities is not empty %}
+                                                <div id="osrs-activities-{{ account.id }}">
+                                                    <div class="grid-xs-1 grid-md-2 gap-2">
+                                                        {% for activity in account.rankedActivities %}
+                                                            <div class="border p-2 flex justify-between items-center gap-4">
+                                                                <span class="text-small">{{ activity.name }}</span>
+                                                                <span class="text-bold">{{ activity.score|number_format }}</span>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        {% endblock %}
+                                    {% endembed %}
                                 {% endif %}
                             </div>
                         {% endfor %}

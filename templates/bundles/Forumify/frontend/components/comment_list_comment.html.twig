@@ -3,10 +3,11 @@
     {{ parent() }}
     {% set osrsMain = repository('OsrsAccount').findVerifiedMainByUser(item.createdBy) %}
     {% if osrsMain is not null %}
-        <div class="text-small text-center hide-phone mt-2 osrs-comment-stats">
+        <div class="text-small hide-phone mt-2 osrs-comment-stats flex items-center justify-center gap-1">
             {{ osrsMain.username }}
             {% if osrsMain.totalLevel is not null %}
-                &middot; {{ osrsMain.totalLevel }}
+                <img src="{{ path('osrs_skill_icon', { skill: 'total' }) }}" width="14" height="14" alt="{{ 'osrs.panel.total_level'|trans }}">
+                {{ osrsMain.totalLevel }}
             {% endif %}
         </div>
     {% endif %}

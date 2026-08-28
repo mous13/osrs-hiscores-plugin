@@ -46,8 +46,16 @@
                                     <p class="text-secondary">{{ 'osrs.panel.never_fetched'|trans }}</p>
                                 {% else %}
                                     <div class="flex gap-4 mb-4">
-                                        <p><span class="text-bold">{{ account.totalLevel }}</span> {{ 'osrs.panel.total_level'|trans }}</p>
-                                        <p><span class="text-bold">{{ account.combatLevel }}</span> {{ 'osrs.panel.combat_level'|trans }}</p>
+                                        <p class="flex items-center gap-1">
+                                            <img src="{{ path('osrs_skill_icon', { skill: 'total' }) }}" width="16" height="16" alt="{{ 'osrs.panel.total_level'|trans }}">
+                                            <span class="text-bold">{{ account.totalLevel }}</span>
+                                            {{ 'osrs.panel.total_level'|trans }}
+                                        </p>
+                                        <p class="flex items-center gap-1">
+                                            <img src="{{ path('osrs_skill_icon', { skill: 'combat' }) }}" width="16" height="16" alt="{{ 'osrs.panel.combat_level'|trans }}">
+                                            <span class="text-bold">{{ account.combatLevel }}</span>
+                                            {{ 'osrs.panel.combat_level'|trans }}
+                                        </p>
                                         {% if account.overallRank is not null %}
                                             <p><span class="text-bold">{{ account.overallRank|number_format }}</span> {{ 'osrs.panel.overall_rank'|trans }}</p>
                                         {% endif %}

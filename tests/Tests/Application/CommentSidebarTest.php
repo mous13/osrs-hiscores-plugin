@@ -26,5 +26,6 @@ class CommentSidebarTest extends OsrsWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.osrs-comment-stats', 'PosterAcc');
+        self::assertSelectorExists('.osrs-comment-stats img[src$="/osrs/skill-icon/total"]');
     }
 }

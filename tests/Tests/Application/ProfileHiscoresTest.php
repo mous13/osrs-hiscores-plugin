@@ -24,6 +24,8 @@ class ProfileHiscoresTest extends OsrsWebTestCase
         self::assertSelectorTextContains('body', 'Lynx Titan');
         self::assertSelectorTextContains('body', 'Zulrah');
         self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/attack"]');
+        self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/total"]');
+        self::assertSelectorExists('.osrs-hiscores-panel img[src$="/osrs/skill-icon/combat"]');
         self::assertSelectorNotExists('.osrs-hiscores-panel details');
         self::assertSelectorExists('.osrs-hiscores-panel a[href$="/osrs/accounts"]');
     }

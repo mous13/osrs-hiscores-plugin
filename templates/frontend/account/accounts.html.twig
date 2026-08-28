@@ -1,0 +1,103 @@
+{% extends '@Forumify/frontend/base.html.twig' %}
+{% block title_page %}{{ 'osrs.accounts.title'|trans }}{% endblock %}
+{% block body %}
+    <div class="grid gap-4">
+        <div class="col-xs-12 col-md-4">
+            <div class="card">
+                <div class="card-title">{{ 'osrs.accounts.link_title'|trans }}</div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    {{ form_widget(form) }}
+                    <button type="submit" class="btn-primary">{{ 'osrs.accounts.form.link'|trans }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-8">
+            <div class="card">
+                <div class="card-title">{{ 'osrs.accounts.title'|trans }}</div>
+                <div class="card-body p-0">
+                    {% if accounts is empty %}
+                        <p class="p-4 text-secondary">{{ 'osrs.accounts.none'|trans }}</p>
+                    {% else %}
+                        <ul>
+                            {% for account in accounts %}
+                                <li class="p-4 flex items-center justify-between gap-2{% if not loop.last %} border-b{% endif %}">
+                                    <div>
+                                        {% if account.gameMode.iconSlug is not null %}
+                                            <img src="{{ path('osrs_skill_icon', { skill: account.gameMode.iconSlug }) }}" width="10" height="13" alt="{{ account.gameMode.translationKey|trans }}">
+                                        {% endif %}
+                                        <span class="text-bold">{{ account.username }}</span>
+                                        {% if account.gameMode.value != 'main' %}
+                                            <span class="tag ml-2">{{ account.gameMode.translationKey|trans }}</span>
+                                        {% endif %}
+                                        {% if account.main %}
+                                            <span class="tag ml-2">{{ 'osrs.accounts.main'|trans }}</span>
+                                        {% endif %}
+                                        {% if not account.verified %}
+                                            <span class="tag ml-2">{{ 'osrs.accounts.unverified'|trans }}</span>
+                                        {% endif %}
+                                        <p class="text-small text-secondary">
+                                            {% if account.fetchedAt is not null %}
+                                                {{ 'osrs.accounts.fetched_at'|trans({ date: account.fetchedAt|date('d M Y H:i') }) }}
+                                            {% else %}
+                                                {{ 'osrs.panel.never_fetched'|trans }}
+                                            {% endif %}
+                                        </p>
+                                        {% if not account.verified %}
+                                            {% if account.hasActiveChallenge %}
+                                                <p class="text-small mt-2">
+                                                    {{ 'osrs.accounts.challenge.instructions'|trans({ skill: account.challengeSkill }) }}
+                                                    <span class="text-secondary">
+                                                        {{ 'osrs.accounts.challenge.expires'|trans({ date: account.challengeExpiresAt|date('d M Y H:i') }) }}
+                                                    </span>
+                                                </p>
+                                            {% else %}
+                                                <p class="text-small text-secondary mt-2">{{ 'osrs.accounts.challenge.expired'|trans }}</p>
+                                            {% endif %}
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex gap-2">
+                                        {% if not account.verified %}
+                                            {% if account.hasActiveChallenge %}
+                                                <form method="post" action="{{ path('osrs_accounts_verify', { id: account.id }) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-verify-' ~ account.id) }}">
+                                                    <button type="submit" class="btn-primary btn-small">{{ 'osrs.accounts.challenge.verify'|trans }}</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="post" action="{{ path('osrs_accounts_challenge', { id: account.id }) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-challenge-' ~ account.id) }}">
+                                                    <button type="submit" class="btn-outlined btn-small">{{ 'osrs.accounts.challenge.new'|trans }}</button>
+                                                </form>
+                                            {% endif %}
+                                        {% endif %}
+                                        {% if not account.main %}
+                                            <form method="post" action="{{ path('osrs_accounts_main', { id: account.id }) }}">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-main-' ~ account.id) }}">
+                                                <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.set_main'|trans }}" title="{{ 'osrs.accounts.set_main'|trans }}">
+                                                    <i class="ph ph-star"></i>
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                        <form method="post" action="{{ path('osrs_accounts_refresh', { id: account.id }) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-refresh-' ~ account.id) }}">
+                                            <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.refresh'|trans }}" title="{{ 'osrs.accounts.refresh'|trans }}">
+                                                <i class="ph ph-arrows-clockwise"></i>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{{ path('osrs_accounts_unlink', { id: account.id }) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('osrs-account-unlink-' ~ account.id) }}">
+                                            <button type="submit" class="btn-outlined btn-icon" aria-label="{{ 'osrs.accounts.unlink'|trans }}" title="{{ 'osrs.accounts.unlink'|trans }}">
+                                                <i class="ph ph-x"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,61 @@
+osrs:
+    accounts:
+        title: 'RuneScape Accounts'
+        link_title: 'Link an account'
+        none: 'No accounts linked yet.'
+        main: 'Main'
+        set_main: 'Set as main'
+        unlink: 'Unlink'
+        refresh: 'Refresh hiscores'
+        fetched_at: 'Hiscores fetched {date}'
+        linked: 'Account linked.'
+        unlinked: 'Account unlinked.'
+        main_set: 'Main account updated.'
+        refreshed: 'Hiscores refreshed.'
+        refresh_cooldown: 'Hiscores were refreshed recently, try again in a few minutes.'
+        already_linked: 'This RuneScape account is already linked to a forum user.'
+        not_found: 'This player was not found on the hiscores.'
+        unavailable: 'The OSRS hiscores are currently unavailable, try again later.'
+        unverified: 'Unverified'
+        form:
+            username: 'Character name'
+            link: 'Link account'
+        challenge:
+            instructions: 'Gain any XP in {skill}, log out of the game, then verify.'
+            expires: 'Challenge expires {date}.'
+            expired: 'The verification challenge has expired, request a new one.'
+            verify: 'Verify'
+            new: 'New challenge'
+            issued: 'New challenge issued: gain any XP in {skill}.'
+            none_available: 'No verification challenge is possible for this account, contact an administrator.'
+            verified: 'Account verified.'
+            no_gain: 'No XP gained in {skill} yet. Log out in game and try again.'
+    game_mode:
+        main: 'Main'
+        ironman: 'Ironman'
+        hardcore_ironman: 'Hardcore Ironman'
+        ultimate_ironman: 'Ultimate Ironman'
+    panel:
+        title: 'OSRS Hiscores'
+        skills: 'Skills'
+        total_level: 'Total level'
+        combat_level: 'Combat level'
+        overall_rank: 'Overall rank'
+        activities: 'Bosses & activities'
+        never_fetched: 'Hiscores not fetched yet.'
+        link_prompt: 'Link your RuneScape account'
+        manage: 'Manage RuneScape accounts'
+    profile:
+        total: 'Total'
+        combat: 'Combat'
+    admin:
+        verified: 'Account marked as verified.'
+        table:
+            username: 'RuneScape name'
+            game_mode: 'Game mode'
+            fetched_at: 'Fetched at'
+            verified: 'Verified'
+        osrs_account:
+            crud:
+                single: 'OSRS account'
+                plural: 'OSRS accounts'

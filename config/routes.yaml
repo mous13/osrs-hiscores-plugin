@@ -1,0 +1,11 @@
+admin:
+    resource: ../src/Admin/Controller
+    type: attribute
+    prefix: admin/osrs/
+    name_prefix: osrs_admin_
+
+frontend:
+    resource: ../src/Controller
+    type: attribute
+    prefix: osrs/
+    name_prefix: osrs_

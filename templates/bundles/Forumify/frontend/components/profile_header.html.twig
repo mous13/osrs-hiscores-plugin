@@ -1,0 +1,17 @@
+{% extends '!@Forumify/frontend/components/profile_header.html.twig' %}
+{% block profile_user_stats %}
+    {{ parent() }}
+    {% set osrsMain = repository('OsrsAccount').findVerifiedMainByUser(user) %}
+    {% if osrsMain is not null %}
+        <p class="mb-2 osrs-header-stats">
+            {% if osrsMain.gameMode.iconSlug is not null %}
+                <img src="{{ path('osrs_skill_icon', { skill: osrsMain.gameMode.iconSlug }) }}" width="10" height="13" alt="{{ osrsMain.gameMode.translationKey|trans }}">
+            {% endif %}
+            <span class="text-bold">{{ osrsMain.username }}</span>
+            {% if osrsMain.totalLevel is not null %}
+                <span class="text-bold ml-4">{{ osrsMain.totalLevel }}</span> {{ 'osrs.profile.total'|trans }}
+                <span class="text-bold ml-4">{{ osrsMain.combatLevel }}</span> {{ 'osrs.profile.combat'|trans }}
+            {% endif %}
+        </p>
+    {% endif %}
+{% endblock %}
